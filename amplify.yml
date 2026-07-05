@@ -4,6 +4,10 @@ frontend:
     preBuild:
       commands:
         - echo "Preparing static site"
+        - |
+          echo "// generated config from Amplify env vars" > public/config.js
+          echo "window.API_URL='${API_URL:-}'" >> public/config.js
+          echo "window.ALLOWED_ORIGIN='${ALLOWED_ORIGIN:-*}'" >> public/config.js
     build:
       commands:
         - mkdir -p build

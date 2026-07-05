@@ -18,6 +18,9 @@ let bracketState = {
   f: {},
 };
 
+// API base from injected config.js (set by Amplify build env var) or empty for same-origin
+const API_BASE = (typeof window !== 'undefined' && window.API_URL) ? (window.API_URL + '').replace(/\/+$/,'') : '';
+
 // Initialize bracket
 function initBracket() {
   const bracket = document.getElementById('bracket');
@@ -173,7 +176,7 @@ async function submitBracket() {
   }
 
   try {
-    const response = await fetch('/api/predictions', {
+    const response = await fetch(API_BASE + '/api/predictions', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -212,7 +215,7 @@ function showMessage(text, type) {
 // Load and display standings
 async function loadStandings() {
   try {
-    const response = await fetch('/api/predictions');
+    const response = await fetch(API_BASE + '/api/predictions');
     if (!response.ok) {
       throw new Error('Failed to load predictions');
     }
