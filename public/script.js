@@ -37,10 +37,24 @@ function createRoundUI(roundName, matchupCount, roundId, matches) {
   roundContainer.id = `round-${roundId}`;
   roundContainer.innerHTML = `<div class="round-title">${roundName}</div>`;
 
+  // grid alignment: total rows equal to number of r16 matchups (8)
+  const totalRows = 8;
+  // span mapping: how many r16 rows each matchup in this round should span
+  const spanMap = { r16: 1, qf: 2, sf: 4, f: 8 };
+  const span = spanMap[roundId] || 1;
+
+  // ensure the round uses grid layout so we can place matchups on specific rows
+  roundContainer.style.display = 'grid';
+  roundContainer.style.gridTemplateRows = `repeat(${totalRows}, auto)`;
+
   for (let i = 1; i <= matchupCount; i++) {
     const matchupDiv = document.createElement('div');
     matchupDiv.className = 'matchup';
     matchupDiv.id = `matchup-${roundId}-${i}`;
+
+    // compute grid row start so matchups align with source bracket
+    const startRow = (i - 1) * span + 1;
+    matchupDiv.style.gridRow = `${startRow} / span ${span}`;
 
     let team1Name = 'TBD';
     let team2Name = 'TBD';
@@ -228,12 +242,21 @@ async function loadStandings() {
     `;
 
     sortedPredictions.forEach((pred, index) => {
-      const champion =
-        pred.predictions.champion || 'No champion selected';
+      const champion = pred.predictions.champion || 'No champion selected';
+      const pathway = pred.predictions.bracketState || {};
+
       html += `
-        <tr>
+        <tr class="standing-row">
           <td><strong>${escapeHtml(pred.name)}</strong></td>
-          <td>${champion}</td>
+          <td>${escapeHtml(champion)}</td>
+        </tr>
+        <tr class="standing-pathway-row">
+          <td colspan="2">
+            <details class="pathway-details">
+              <summary>View pathway</summary>
+              <div class="pathway-content">${renderPathwayHtml(pathway)}</div>
+            </details>
+          </td>
         </tr>
       `;
     });
@@ -255,6 +278,40 @@ function escapeHtml(text) {
   const div = document.createElement('div');
   div.textContent = text;
   return div.innerHTML;
+}
+
+// Render the pathway HTML from a saved bracketState
+function renderPathwayHtml(pathway) {
+  if (!pathway || Object.keys(pathway).length === 0) {
+    return '<div class="no-standings">No pathway data available.</div>';
+  }
+
+  const roundsOrder = [
+    { key: 'r16', title: 'Round of 16' },
+    { key: 'qf', title: 'Quarterfinals' },
+    { key: 'sf', title: 'Semifinals' },
+    { key: 'f', title: 'Final' }
+  ];
+
+  let out = '<div class="pathway-list">';
+
+  roundsOrder.forEach((r) => {
+    const roundObj = pathway[r.key] || {};
+    out += `<div class="pathway-round"><strong>${r.title}</strong><ul>`;
+    const matchupKeys = Object.keys(roundObj).sort();
+    if (matchupKeys.length === 0) {
+      out += '<li><em>No picks</em></li>';
+    } else {
+      matchupKeys.forEach((mk) => {
+        const pick = roundObj[mk];
+        out += `<li>${escapeHtml(mk)}: ${escapeHtml(pick)}</li>`;
+      });
+    }
+    out += '</ul></div>';
+  });
+
+  out += '</div>';
+  return out;
 }
 
 // Initialize on page load

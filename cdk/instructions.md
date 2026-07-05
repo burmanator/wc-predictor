@@ -1,0 +1,1 @@
+create a role that my amplify can use that accesses(reads and writes) the dynamodb table wc-predictions. arn arn:aws:dynamodb:us-east-1:927092386082:table/wc-predictions

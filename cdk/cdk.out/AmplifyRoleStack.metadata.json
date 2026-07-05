@@ -1,0 +1,94 @@
+{
+  "/AmplifyRoleStack": [
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "<anonymous> (/Users/davidjasuan/Desktop/Projects/wc-predictor/cdk/bin/cdk.ts:7:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/AmplifyRoleStack/AmplifyRoleArn": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AmplifyRoleArn"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "new AmplifyRoleStack (/Users/davidjasuan/Desktop/Projects/wc-predictor/cdk/lib/amplify-role-stack.ts:41:5)",
+        "<anonymous> (/Users/davidjasuan/Desktop/Projects/wc-predictor/cdk/bin/cdk.ts:7:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/AmplifyRoleStack/BootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "BootstrapVersion"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/AmplifyRoleStack/CheckBootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CheckBootstrapVersion"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/AmplifyRoleStack/AmplifyWcPredictionsRole/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AmplifyWcPredictionsRoleE0972296"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Role2 in aws-cdk-lib...",
+        "new AmplifyRoleStack (/Users/davidjasuan/Desktop/Projects/wc-predictor/cdk/lib/amplify-role-stack.ts:11:18)",
+        "<anonymous> (/Users/davidjasuan/Desktop/Projects/wc-predictor/cdk/bin/cdk.ts:7:1)",
+        "...node internals, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/AmplifyRoleStack/AmplifyDDBPolicy/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AmplifyDDBPolicy12369A05"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Policy2 in aws-cdk-lib...",
+        "new AmplifyRoleStack (/Users/davidjasuan/Desktop/Projects/wc-predictor/cdk/lib/amplify-role-stack.ts:19:20)",
+        "<anonymous> (/Users/davidjasuan/Desktop/Projects/wc-predictor/cdk/bin/cdk.ts:7:1)",
+        "...node internals, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/AmplifyRoleStack/CDKMetadata/Default": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CDKMetadata"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ]
+}

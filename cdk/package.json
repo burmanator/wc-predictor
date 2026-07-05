@@ -1,0 +1,19 @@
+{
+  "name": "wc-predictor-cdk",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "synth": "npx cdk synth",
+    "deploy": "npx cdk deploy --require-approval never",
+    "destroy": "npx cdk destroy --force"
+  },
+  "devDependencies": {
+    "typescript": "^4.9.5",
+    "ts-node": "^10.9.1"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.94.0",
+    "constructs": "^10.1.217"
+  }
+}

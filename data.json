@@ -3,34 +3,34 @@
     {
       "name": "test",
       "predictions": {
-        "champion": "Canada",
+        "champion": "🇪🇸 Spain",
         "bracketState": {
           "r16": {
-            "r16-1": "Paraguay",
-            "r16-2": "Canada",
-            "r16-3": "Portugal",
-            "r16-4": "USA",
-            "r16-5": "Brazil",
-            "r16-6": "Mexico",
-            "r16-7": "Argentina",
-            "r16-8": "Switzerland"
+            "r16-1": "🇫🇷 France",
+            "r16-2": "🇨🇦 Canada",
+            "r16-3": "🇪🇸 Spain",
+            "r16-4": "🇺🇸 USA",
+            "r16-5": "🇧🇷 Brazil",
+            "r16-6": "🇬🇧 England",
+            "r16-7": "🇦🇷 Argentina",
+            "r16-8": "🇨🇭 Switzerland"
           },
           "qf": {
-            "qf-1": "Canada",
-            "qf-2": "USA",
-            "qf-3": "Brazil",
-            "qf-4": "Argentina"
+            "qf-1": "🇫🇷 France",
+            "qf-2": "🇪🇸 Spain",
+            "qf-3": "🇧🇷 Brazil",
+            "qf-4": "🇦🇷 Argentina"
           },
           "sf": {
-            "sf-1": "Canada",
-            "sf-2": "Brazil"
+            "sf-2": "🇦🇷 Argentina",
+            "sf-1": "🇪🇸 Spain"
           },
           "f": {
-            "f-1": "Canada"
+            "f-1": "🇪🇸 Spain"
           }
         }
       },
-      "timestamp": "2026-07-05T18:46:31.416Z"
+      "timestamp": "2026-07-05T19:20:41.472Z"
     }
   ]
 }

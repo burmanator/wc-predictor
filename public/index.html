@@ -13,9 +13,12 @@
 
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      /* 2026 World Cup themed gradient: blue, red, gold */
+      background: radial-gradient(circle at 10% 20%, #001f5b 0%, transparent 20%),
+                  linear-gradient(135deg,#0b3d91 0%, #bf0a2a 50%, #f5c542 100%);
       min-height: 100vh;
       padding: 20px;
+      color: #102033;
     }
 
     .container {
@@ -121,6 +124,28 @@
       min-width: 1200px;
     }
 
+    /* Round separators (vertical lines between rounds) */
+    .round {
+      position: relative;
+      flex: 1;
+      min-width: 150px;
+      display: grid; /* fallback grid for alignment */
+      grid-template-rows: repeat(8, auto);
+      align-items: center;
+    }
+
+    .round:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: -10px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.15), rgba(0,0,0,0.08));
+      border-radius: 2px;
+      opacity: 0.9;
+    }
+
     .round {
       flex: 1;
       min-width: 150px;
@@ -135,33 +160,61 @@
     }
 
     .matchup {
-      margin-bottom: 20px;
+      margin-bottom: 22px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
+      position: relative;
+      justify-content: center;
+      padding: 8px 6px;
     }
 
     .team-option {
-      padding: 10px;
-      border: 2px solid #e0e0e0;
-      border-radius: 4px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 6px;
       cursor: pointer;
-      transition: all 0.2s;
-      font-size: 0.85em;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s;
+      font-size: 0.9em;
       text-align: center;
-      background: white;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));
+      box-shadow: 0 2px 8px rgba(2,6,23,0.08) inset;
+      color: #07203a;
+      position: relative;
     }
 
     .team-option:hover {
-      background: #f0f0f0;
-      border-color: #667eea;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(11,61,145,0.18);
+      border-color: rgba(255,255,255,0.18);
     }
 
     .team-option.selected {
-      background: #667eea;
+      background: linear-gradient(90deg,#0b3d91 0%, #bf0a2a 100%);
       color: white;
-      border-color: #667eea;
-      font-weight: bold;
+      border-color: rgba(0,0,0,0.2);
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(191,10,42,0.28), 0 0 12px rgba(245,197,66,0.12) inset;
+    }
+
+    /* small connector line from each team to the right (visual only) */
+    .team-option::after {
+      content: '';
+      position: absolute;
+      right: -18px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 12px;
+      height: 2px;
+      background: rgba(255,255,255,0.22);
+      border-radius: 2px;
+      opacity: 0.85;
+    }
+
+    /* Hide connectors on last round */
+    #round-f .team-option::after,
+    #round-sf .team-option::after {
+      display: none;
     }
 
     .team-option.disabled {
@@ -207,6 +260,35 @@
 
     .standings-table tbody tr:nth-child(odd) {
       background: #fafafa;
+    }
+
+    .standing-pathway-row td {
+      background: #fbfbff;
+      padding: 16px;
+    }
+
+    .pathway-details summary {
+      cursor: pointer;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: #f6f7ff;
+      color: #333;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .pathway-content {
+      padding: 12px 8px;
+    }
+
+    .pathway-round {
+      margin-bottom: 8px;
+    }
+
+    .pathway-round ul {
+      margin-top: 6px;
+      margin-left: 18px;
+      color: #444;
     }
 
     .no-standings {

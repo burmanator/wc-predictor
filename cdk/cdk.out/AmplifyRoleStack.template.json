@@ -1,0 +1,123 @@
+{
+ "Description": "Creates an IAM role for Amplify to access wc-predictions DynamoDB table",
+ "Resources": {
+  "AmplifyWcPredictionsRoleE0972296": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "amplify.amazonaws.com"
+       }
+      },
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "codebuild.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "RoleName": "amplify-wc-predictions-role"
+   },
+   "Metadata": {
+    "aws:cdk:path": "AmplifyRoleStack/AmplifyWcPredictionsRole/Resource"
+   }
+  },
+  "AmplifyDDBPolicy12369A05": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:BatchGetItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:DescribeTable"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        "arn:aws:dynamodb:us-east-1:927092386082:table/wc-predictions",
+        "arn:aws:dynamodb:us-east-1:927092386082:table/wc-predictions/index/*"
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "AmplifyDDBPolicy12369A05",
+    "Roles": [
+     {
+      "Ref": "AmplifyWcPredictionsRoleE0972296"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AmplifyRoleStack/AmplifyDDBPolicy/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/yXH0Q5AIBSA4Wfpvo50Ye49AOMBLMl2SJmKmXl3o6v/+wWIIgdO5OmZGhdmcIC7C1ItVJ6+R7nC3TqjaTXZv40zqK5vk56PdQxbDA+1btQw++wQHPISOJk9ItujDbhqaFNfKU4IjHMAAAA="
+   },
+   "Metadata": {
+    "aws:cdk:path": "AmplifyRoleStack/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "AmplifyRoleArn": {
+   "Value": {
+    "Fn::GetAtt": [
+     "AmplifyWcPredictionsRoleE0972296",
+     "Arn"
+    ]
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}
