@@ -1,0 +1,1 @@
+i want a project where users can make their predictions on the remaining teams in the FIFA 2026 world cup round of 16. take their name and their prediction and show the standing.
